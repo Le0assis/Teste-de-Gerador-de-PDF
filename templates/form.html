@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulário</title>
+</head>
+<body>
+
+<h2>Formulário</h2>
+
+<form id="formulario" method="POST" action="/gerar" >
+    Nome: <input type="text" name="nome"><br><br>
+
+    <p>Assinatura:</p>
+    <canvas id="canvas" width="400" height="200" 
+        style="border:1px solid black;"></canvas>
+
+    <input type="hidden" name="assinatura" id="assinatura">
+
+    <br><br>
+    <button type="submit">Gerar PDF</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+
+<script>
+
+    var canvas = document.getElementById("canvas");
+    var signaturePad = new SignaturePad(canvas);
+
+    document.getElementById("formulario").addEventListener("submit", function() {
+    var dataURL = signaturePad.toDataURL();
+    document.getElementById("assinatura").value = dataURL;
+    });
+
+
+
+</script>
+
+</body>
+</html>
